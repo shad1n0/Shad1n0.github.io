@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: dark wall, neon cyan from the logo with orange from the dragon wings. Single dark theme by choice. One column, big tap targets. */
-:root{--wall:#15171a;--wall2:#1d2024;--ink:#f2f2ee;--mute:#9aa0a6;--acid:#29c7ff;--hot:#ffb81c;--line:#2c3036;
+:root{--wall:#15171a;--wall2:#1d2024;--ink:#f2f2ee;--mute:#9aa0a6;--acid:#29c7ff;--hot:#00f0d0;--line:#2c3036;
 --display:'Anton','Impact',sans-serif;--body:'Archivo',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -32,7 +32,7 @@ body{background:var(--wall);color:var(--ink);font-family:var(--body);line-height
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--acid);outline-offset:2px}
 .wall{position:fixed;inset:0;z-index:0;pointer-events:none;
-background:linear-gradient(rgba(14,16,19,.30),rgba(14,16,19,.45)),url(wall2.webp) center/cover no-repeat,var(--wall)}
+background:url(wall4.webp) center/cover no-repeat,var(--wall)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -89,6 +89,11 @@ h1 span{color:var(--acid)}
 .b span{color:var(--acid);font-weight:700}
 .b.accent{background:var(--acid);color:#0d0f10;border-color:var(--acid)}
 .b.accent span{color:#0d0f10}
+/* Glass: translucent cards that blur the wall behind them */
+.feat,.m,.b{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.feat{border-color:rgba(41,199,255,.65)}
+.b.accent{background:rgba(41,199,255,.88);border-color:rgba(255,255,255,.35)}
+.m:hover,.m:active,.b:hover,.b:active{border-color:var(--acid)}
 .note{font-size:12px;color:var(--mute);margin:0}
 footer{text-align:center;color:var(--mute);font-size:12px;display:flex;flex-direction:column;gap:6px}
 footer a{color:var(--ink);font-weight:600}
