@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shad1n03dmakr Links</title>
-<meta name="description" content="3D artist. Urban Vibes printable figures on Cults3D and MakerWorld, plus socials and printing partners.">
+<meta name="description" content="3D artist. Legends of Cinema and Urban Vibes printable figures, plus socials and printing partners.">
 <meta name="theme-color" content="#15171a">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -53,8 +53,8 @@ h1 span{color:var(--acid)}
 <header class="head">
   <img class="logo" src="logo.webp" width="320" height="320" alt="Shad1n03dmakr">
   <h1 class="vh">Shad1n03dmakr</h1>
-  <div class="tag">3D Artist · Urban Vibes</div>
-  <p class="sub">Printable street-style figures. Models, socials and printing partners.</p>
+  <div class="tag">3D Artist · Printable collectibles</div>
+  <p class="sub">Legends of Cinema and Urban Vibes.</p>
 </header>
 
 <style>
@@ -89,6 +89,9 @@ h1 span{color:var(--acid)}
 .b span{color:var(--acid);font-weight:700}
 .b.accent{background:var(--acid);color:#0d0f10;border-color:var(--acid)}
 .b.accent span{color:#0d0f10}
+.m.poster img{aspect-ratio:3/4;object-fit:cover}
+.m.poster:last-child:nth-child(odd){grid-column:auto}
+.soon{align-self:flex-start;margin-bottom:8px;background:var(--acid);color:#0d0f10;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
 /* Glass: translucent cards that blur the wall behind them */
 .feat,.m,.b{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 .feat{border-color:rgba(41,199,255,.65)}
@@ -98,6 +101,7 @@ h1 span{color:var(--acid)}
 footer{text-align:center;color:var(--mute);font-size:12px;display:flex;flex-direction:column;gap:6px}
 footer a{color:var(--ink);font-weight:600}
 </style>
+<section class="sec" id="legends"></section>
 <section class="sec" id="new"></section>
 <section class="sec" id="models"></section>
 <section class="sec" id="shop"></section>
@@ -118,6 +122,16 @@ const SALE = {
   cta: "Shop the sale",
   url: "https://cults3d.com/@Shad1n03dmakr",
   endsOn: "2026-12-31"            /* banner hides itself after this day */
+};
+/* Legends of Cinema: when a figure is out, put its Cults3D link in u and the badge becomes "Out now" */
+const LEGENDS = {
+  title: "Legends of Cinema",
+  items: [
+    {t:"#1 Rambo", n:"FDM · Separated by color", u:"", img:"rambo.webp"},
+    {t:"#2 Callahan", n:"FDM · Separated by color", u:"", img:"callahan.webp"}
+  ],
+  cta: "Follow on Instagram for the release",
+  url: "https://www.instagram.com/shad1n03dmakr"
 };
 const NEWEST = {
   tag: "New",
@@ -143,7 +157,7 @@ const SHOP = [
 ];
 const SOCIAL = [
   {t:"TikTok · prints and timelapses", u:"https://www.tiktok.com/@shad1n03dmakr"},
-  {t:"Instagram · Urban Vibes gallery", u:"https://www.instagram.com/shad1n03dmakr"},
+  {t:"Instagram · teasers and new figures", u:"https://www.instagram.com/shad1n03dmakr"},
   {t:"YouTube", u:"https://youtube.com/@shad1n03dmakr?sub_confirmation=1"},
   {t:"Facebook page", u:"https://www.facebook.com/share/17Rf6mHvTi/"}
 ];
@@ -164,6 +178,10 @@ const sec = (id, head, html) => { document.getElementById(id).innerHTML = (head 
   el.innerHTML = '<b>'+esc(SALE.title)+'</b><span>'+esc(SALE.text)+'</span><a href="'+esc(SALE.url)+'" rel="noopener">'+esc(SALE.cta)+' &rarr;</a>';
 })();
 
+sec('legends', LEGENDS.title, '<div class="grid">'+LEGENDS.items.map(m=>{
+  const inner = '<img src="'+esc(m.img)+'" alt="'+esc(LEGENDS.title+' '+m.t)+' figure"><span class="soon">'+(m.u?'Out now':'Coming soon')+'</span><b>'+esc(m.t)+'</b><i>'+esc(m.n)+'</i>';
+  return m.u ? '<a class="m poster" href="'+esc(m.u)+'" rel="noopener">'+inner+'</a>' : '<div class="m poster">'+inner+'</div>';
+}).join('')+'</div><a class="b accent" href="'+esc(LEGENDS.url)+'" rel="noopener">'+esc(LEGENDS.cta)+'<span>&rarr;</span></a>');
 sec('new', '', '<a class="feat" href="'+esc(NEWEST.url)+'" rel="noopener">'+(NEWEST.img?'<img src="'+esc(NEWEST.img)+'" alt="'+esc(NEWEST.title)+'">':'')+'<small>'+esc(NEWEST.tag)+'</small><strong>'+esc(NEWEST.title)+'</strong><em>'+esc(NEWEST.note)+'</em></a>');
 sec('models', 'Urban Vibes', '<div class="grid">'+MODELS.map(m=>'<a class="m" href="'+esc(m.u)+'" rel="noopener">'+(m.img?'<img src="'+esc(m.img)+'" alt="'+esc(m.t)+'" loading="lazy">':'')+'<b>'+esc(m.t)+'</b><i>'+esc(m.n)+'</i></a>').join('')+'</div>');
 const row = x => '<a class="b'+(x.a?' accent':'')+'" href="'+esc(x.u)+'" rel="noopener">'+esc(x.t)+'<span>&rarr;</span></a>';
